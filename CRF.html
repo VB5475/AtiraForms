@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATIRA – Customer Request Form</title>
+  <link
+   href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+   rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+   :root {
+    --primary: #1a3a5c;
+    --accent: #c8922a;
+    --light: #f7f4ef;
+    --border: #c9bfa8;
+    --text: #1e1e1e;
+    --muted: #6b6b6b;
+    --white: #ffffff;
+    --error: #c0392b;
+    --success: #1e6b45;
+   }
+
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+   }
+
+   body {
+    font-family: "DM Sans", sans-serif;
+    background: #ede9e1;
+    min-height: 100vh;
+    color: var(--text);
+   }
+
+   /* ===== MAIN FORM PAGE ===== */
+   #main-page {
+    padding: 40px 20px 60px;
+   }
+
+   .page-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+   }
+
+   /* Header */
+   .form-header {
+    background: var(--primary);
+    border-radius: 4px 4px 0 0;
+    padding: 24px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+   }
+   .form-header-logo img {
+    height: 52px;
+    filter: brightness(0) invert(1);
+    object-fit: contain;
+   }
+   .form-header-title {
+    text-align: right;
+   }
+   .form-header-title h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+   }
+   .form-header-title p {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+   }
+
+   /* Form body */
+   .form-body {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 32px 36px;
+   }
+
+   .accent-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin-bottom: 28px;
+    border-radius: 2px;
+   }
+
+   /* Section headers */
+   .section-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--primary);
+    padding: 8px 14px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0;
+    border-radius: 2px 2px 0 0;
+   }
+
+   .section-block {
+    border: 1px solid var(--border);
+    border-radius: 0 0 3px 3px;
+    margin-bottom: 22px;
+    overflow: hidden;
+   }
+
+   /* Grid layouts */
+   .top-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+   }
+   .top-meta .field-cell {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+   }
+   .top-meta .field-cell:nth-child(even) {
+    border-right: none;
+   }
+   .top-meta .field-cell:last-child,
+   .top-meta .field-cell:nth-last-child(2) {
+    border-bottom: none;
+   }
+
+   /* Two-column customer details */
+   .dual-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+   }
+   .dual-col-section {
+    border-right: 1px solid var(--border);
+   }
+   .dual-col-section:last-child {
+    border-right: none;
+   }
+   .dual-col-section .col-header {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 10px 14px 8px;
+    background: #faf9f7;
+    border-bottom: 1px solid var(--border);
+   }
+   .dual-col-section .field-row {
+    display: flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-bottom: 1px solid #ede9e1;
+    gap: 10px;
+   }
+   .dual-col-section .field-row:last-child {
+    border-bottom: none;
+   }
+
+   /* Field label */
+   .fl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    min-width: 110px;
+    white-space: nowrap;
+   }
+
+   /* Inputs */
+   input[type="text"],
+   input[type="email"],
+   input[type="date"],
+   input[type="tel"],
+   select,
+   textarea {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: transparent;
+    padding: 3px 4px;
+    width: 100%;
+    outline: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+   }
+   input[type="text"]:focus,
+   input[type="email"]:focus,
+   input[type="date"]:focus,
+   input[type="tel"]:focus,
+   select:focus,
+   textarea:focus {
+    border-bottom-color: var(--primary);
+   }
+   select {
+    background: transparent;
+    cursor: pointer;
+   }
+
+   /* Radio groups */
+   .radio-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+   }
+   .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    cursor: pointer;
+   }
+   .radio-group input[type="radio"] {
+    width: auto;
+    border: none;
+    cursor: pointer;
+    accent-color: var(--primary);
+   }
+
+   /* Sample type checkboxes */
+   .checkbox-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+   }
+   .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    cursor: pointer;
+   }
+   .checkbox-group input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--primary);
+   }
+
+   /* Test table */
+   .test-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+   }
+   .test-table th {
+    background: var(--primary);
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+   }
+   .test-table td {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    vertical-align: middle;
+   }
+   .test-table td:first-child {
+    text-align: center;
+    font-weight: 600;
+    color: var(--muted);
+    width: 48px;
+   }
+   .test-table input {
+    font-size: 13px;
+    width: 100%;
+   }
+   .test-table tr:nth-child(even) td {
+    background: #fafaf8;
+   }
+
+   /* Yes/No grid */
+   .yn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+   }
+   .yn-cell {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+   }
+   .yn-cell:nth-child(even) {
+    border-right: none;
+   }
+   .yn-cell:nth-last-child(-n + 2) {
+    border-bottom: none;
+   }
+   .yn-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    flex: 1;
+    min-width: 160px;
+   }
+
+   /* Remarks */
+   .remarks-area {
+    padding: 14px;
+   }
+   .remarks-area textarea {
+    width: 100%;
+    height: 70px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    resize: vertical;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: #faf9f7;
+   }
+   .remarks-area textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+   }
+
+   /* Signature row */
+   .sig-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+   }
+   .sig-cell {
+    border-right: 1px solid var(--border);
+    padding: 18px 20px;
+    text-align: center;
+   }
+   .sig-cell:last-child {
+    border-right: none;
+   }
+   .sig-cell .sig-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--primary);
+    margin-bottom: 40px;
+   }
+   .sig-line {
+    border-top: 1.5px solid var(--border);
+    margin-top: 8px;
+   }
+
+   /* Office use section */
+   .office-section {
+    background: #f7f4ef;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+    overflow: hidden;
+   }
+   .office-header {
+    background: #3d5a73;
+    color: white;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+   }
+   .office-row {
+    display: flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-bottom: 1px solid #ddd8ce;
+    gap: 16px;
+    font-size: 13px;
+   }
+   .office-row:last-child {
+    border-bottom: none;
+   }
+   .office-row span {
+    flex: 1;
+   }
+   .office-yn {
+    display: flex;
+    gap: 16px;
+   }
+   .office-yn label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    cursor: pointer;
+   }
+   .office-yn input[type="radio"] {
+    width: auto;
+    accent-color: var(--primary);
+   }
+
+   /* Terms box */
+   .terms-box {
+    background: #faf9f7;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+   }
+   .terms-box h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+   }
+   .terms-box ul {
+    padding-left: 18px;
+   }
+   .terms-box li {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    line-height: 1.55;
+   }
+   .terms-box a {
+    color: var(--primary);
+   }
+
+   /* Attachment bar */
+   .attachment-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #eef4ee;
+    border: 1px solid #b8d4b8;
+    border-radius: 3px;
+    padding: 10px 16px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: var(--text);
+   }
+   .attachment-bar a {
+    color: var(--success);
+    font-weight: 600;
+    text-decoration: none;
+   }
+   .attachment-bar a:hover {
+    text-decoration: underline;
+   }
+   .attach-icon {
+    font-size: 18px;
+   }
+
+   /* Action buttons */
+   .action-row {
+    display: flex;
+    gap: 14px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+   }
+   .btn {
+    padding: 12px 28px;
+    border-radius: 3px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+   }
+   .btn-primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+   }
+   .btn-primary:hover {
+    background: #0f2a45;
+    border-color: #0f2a45;
+   }
+   .btn-secondary {
+    background: white;
+    color: var(--accent);
+    border-color: var(--accent);
+   }
+   .btn-secondary:hover {
+    background: #fdf4e6;
+   }
+
+   .format-note {
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 16px;
+    font-style: italic;
+   }
+
+   /* Toast */
+   .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--success);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1000;
+    animation: slideUp 0.3s ease;
+   }
+   @keyframes slideUp {
+    from {
+     transform: translateY(20px);
+     opacity: 0;
+    }
+    to {
+     transform: translateY(0);
+     opacity: 1;
+    }
+   }
+
+   /* Print / PDF hide */
+   @media print {
+    .action-row,
+    .attachment-bar {
+     display: none !important;
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <div id="main-page">
+   <div class="page-wrapper">
+    <!-- Header -->
+    <div class="form-header">
+     <div class="form-header-logo">
+      <img
+       src="https://atira.in/wp-content/uploads/2019/10/cropped-atira-logo.png"
+       alt="ATIRA Logo" />
+     </div>
+     <div class="form-header-title">
+      <h1>Customer Request Form (CRF)</h1>
+      <p>Textile &amp; Industrial Testing Laboratory</p>
+     </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="form-body" id="crf-form-body">
+     <div class="accent-bar"></div>
+
+     <!-- Top Meta Row -->
+     <div class="section-title">Submission Details</div>
+     <div class="section-block">
+      <div class="top-meta">
+       <div class="field-cell">
+        <span class="fl">Date of Submission</span>
+        <input type="date" id="submission-date" />
+       </div>
+       <div class="field-cell">
+        <span class="fl">CRF Received Through</span>
+        <select>
+         <option value="">-- Select --</option>
+         <option>Mail</option>
+         <option>In-Person</option>
+         <option>Online Entry by Customer</option>
+        </select>
+       </div>
+      </div>
+     </div>
+
+     <!-- Customer Details -->
+     <div class="section-title">Customer / Company Details</div>
+     <div class="section-block">
+      <div class="dual-col">
+       <div class="dual-col-section">
+        <div class="col-header">For Reporting</div>
+        <div class="field-row">
+         <span class="fl">Name</span
+         ><input type="text" placeholder="Full name / Company" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Mobile / Landline</span
+         ><input type="tel" placeholder="+91 XXXXXXXXXX" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Email ID</span
+         ><input type="email" placeholder="email@example.com" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Address</span
+         ><input type="text" placeholder="Full address" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Pincode</span
+         ><input type="text" placeholder="6-digit pincode" maxlength="6" />
+        </div>
+        <div class="field-row">
+         <span class="fl">GST No.</span
+         ><input type="text" placeholder="(for new customer)" />
+        </div>
+       </div>
+       <div class="dual-col-section">
+        <div class="col-header">For Billing</div>
+        <div class="field-row">
+         <span class="fl">Name</span
+         ><input type="text" placeholder="Full name / Company" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Mobile / Landline</span
+         ><input type="tel" placeholder="+91 XXXXXXXXXX" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Email ID</span
+         ><input type="email" placeholder="email@example.com" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Address</span
+         ><input type="text" placeholder="Full address" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Pincode</span
+         ><input type="text" placeholder="6-digit pincode" maxlength="6" />
+        </div>
+        <div class="field-row">
+         <span class="fl">GST No.</span
+         ><input type="text" placeholder="(for new customer)" />
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <!-- Contact + Sample Details -->
+     <div class="section-title">Contact &amp; Sample Details</div>
+     <div class="section-block">
+      <div class="dual-col">
+       <div class="dual-col-section">
+        <div class="col-header">Contact Details of Concerned Person</div>
+        <div class="field-row">
+         <span class="fl">Name</span
+         ><input type="text" placeholder="Contact person name" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Mobile / Landline</span
+         ><input type="tel" placeholder="+91 XXXXXXXXXX" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Email ID</span
+         ><input type="email" placeholder="email@example.com" />
+        </div>
+       </div>
+       <div class="dual-col-section">
+        <div class="col-header">Sample Details</div>
+        <div class="field-row">
+         <span class="fl">No. of Samples Submitted</span
+         ><input type="text" placeholder="Count" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Pieces / Sample</span
+         ><input type="text" placeholder="Count" />
+        </div>
+        <div class="field-row">
+         <span class="fl">Type of Sample</span>
+         <div class="checkbox-group">
+          <label><input type="checkbox" /> Fibre</label>
+          <label><input type="checkbox" /> Yarn</label>
+          <label><input type="checkbox" /> Fabric</label>
+          <label><input type="checkbox" /> Solid Fuel</label>
+          <label><input type="checkbox" /> Chemical</label>
+          <label><input type="checkbox" /> Water</label>
+          <label><input type="checkbox" /> Composites</label>
+          <label><input type="checkbox" /> Technical Textile</label>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <!-- Test Details Table -->
+     <div class="section-title">Details of Tests Required</div>
+     <div class="section-block">
+      <table class="test-table">
+       <thead>
+        <tr>
+         <th>S. No.</th>
+         <th>Sample Description</th>
+         <th>Test Required (Test Parameter)</th>
+         <th>Test Method to be Adopted</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>1</td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+        </tr>
+        <tr>
+         <td>2</td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+        </tr>
+        <tr>
+         <td>3</td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+        </tr>
+        <tr>
+         <td>4</td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+        </tr>
+        <tr>
+         <td>5</td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+         <td><input type="text" /></td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+
+     <!-- Yes/No Questions -->
+     <div class="section-title">Additional Requirements</div>
+     <div class="section-block">
+      <div class="yn-grid">
+       <div class="yn-cell">
+        <span class="yn-label">Sample to be returned after testing?</span>
+        <div class="radio-group">
+         <label><input type="radio" name="return" value="yes" /> Yes</label
+         ><label><input type="radio" name="return" value="no" /> No</label>
+        </div>
+       </div>
+       <div class="yn-cell">
+        <span class="yn-label">Urgent Requirement (at double rate)?</span>
+        <div class="radio-group">
+         <label><input type="radio" name="urgent" value="yes" /> Yes</label
+         ><label><input type="radio" name="urgent" value="no" /> No</label>
+        </div>
+       </div>
+       <div class="yn-cell">
+        <span class="yn-label"
+         >Additional Copies required? If yes, no. of copies</span
+        >
+        <div class="radio-group">
+         <label><input type="radio" name="addcopy" value="yes" /> Yes</label
+         ><label><input type="radio" name="addcopy" value="no" /> No</label>
+        </div>
+        <input type="text" placeholder="No." style="max-width: 60px" />
+       </div>
+       <div class="yn-cell">
+        <span class="yn-label">Separate Report required?</span>
+        <div class="radio-group">
+         <label><input type="radio" name="sepreport" value="yes" /> Yes</label
+         ><label><input type="radio" name="sepreport" value="no" /> No</label>
+        </div>
+       </div>
+       <div class="yn-cell">
+        <span class="yn-label"
+         >Compliance required against specification?
+         <em>(If yes, please give details)</em></span
+        >
+        <div class="radio-group">
+         <label><input type="radio" name="compliance" value="yes" /> Yes</label
+         ><label><input type="radio" name="compliance" value="no" /> No</label>
+        </div>
+        <input type="text" placeholder="Details..." style="flex: 1" />
+       </div>
+       <div class="yn-cell">
+        <span class="yn-label"
+         >Details of attachment, if any? <em>(If yes, please specify)</em></span
+        >
+        <div class="radio-group">
+         <label><input type="radio" name="attachment" value="yes" /> Yes</label
+         ><label><input type="radio" name="attachment" value="no" /> No</label>
+        </div>
+        <input type="text" placeholder="Specify..." style="flex: 1" />
+       </div>
+       <div class="yn-cell">
+        <span class="yn-label">Decision Rule to be specified?</span>
+        <div class="radio-group">
+         <label><input type="radio" name="decision" value="yes" /> Yes</label
+         ><label><input type="radio" name="decision" value="no" /> No</label>
+        </div>
+       </div>
+       <div class="yn-cell">
+        <span class="yn-label">Reporting Date</span>
+        <input type="date" style="max-width: 160px" />
+       </div>
+      </div>
+     </div>
+
+     <!-- Remarks -->
+     <div class="section-title">Remarks (if any)</div>
+     <div class="section-block">
+      <div class="remarks-area">
+       <textarea placeholder="Enter any additional remarks here..."></textarea>
+      </div>
+     </div>
+
+     <!-- Signatures -->
+     <div class="section-title">Signatures</div>
+     <div class="section-block">
+      <div class="sig-row">
+       <div class="sig-cell">
+        <div class="sig-label">Signature of Authorized Person with Date</div>
+        <div class="sig-line"></div>
+       </div>
+       <div class="sig-cell">
+        <div class="sig-label">Signature of Customer</div>
+        <div class="sig-line"></div>
+       </div>
+      </div>
+     </div>
+
+     <!-- FOR OFFICE USE ONLY -->
+     <div class="section-title" style="background: #2c4a62">
+      For Office Use Only
+     </div>
+     <div class="office-section" style="margin-bottom: 0; border-top: none">
+      <div class="office-header">
+       Review by Authorized Personnel – TM / Incharge
+      </div>
+      <div class="office-row">
+       <span>Availability of trained manpower to carry out the test?</span>
+       <div class="office-yn">
+        <label><input type="radio" name="o1" value="yes" /> Yes</label
+        ><label><input type="radio" name="o1" value="no" /> No</label>
+       </div>
+      </div>
+      <div class="office-row">
+       <span>Availability of calibrated equipment?</span>
+       <div class="office-yn">
+        <label><input type="radio" name="o2" value="yes" /> Yes</label
+        ><label><input type="radio" name="o2" value="no" /> No</label>
+       </div>
+      </div>
+      <div class="office-row">
+       <span>Availability of Test Methods?</span>
+       <div class="office-yn">
+        <label><input type="radio" name="o3" value="yes" /> Yes</label
+        ><label><input type="radio" name="o3" value="no" /> No</label>
+       </div>
+      </div>
+      <div class="office-row">
+       <span
+        >Availability of materials (Chemical / Glassware / Consumables)?</span
+       >
+       <div class="office-yn">
+        <label><input type="radio" name="o4" value="yes" /> Yes</label
+        ><label><input type="radio" name="o4" value="no" /> No</label>
+       </div>
+      </div>
+      <div class="office-row">
+       <span>Sufficient / Insufficient sample?</span>
+       <div class="office-yn">
+        <label><input type="radio" name="o5" value="yes" /> Yes</label
+        ><label><input type="radio" name="o5" value="no" /> No</label>
+       </div>
+      </div>
+      <div class="office-row">
+       <span>Signature of Technical Manager with date</span
+       ><input
+        type="text"
+        placeholder="Signature / Date"
+        style="max-width: 240px; border-bottom: 1.5px solid #aaa" />
+      </div>
+     </div>
+     <div
+      class="office-section"
+      style="
+       margin-top: 0;
+       margin-bottom: 22px;
+       border-top: none;
+       border-radius: 0 0 3px 3px;
+      ">
+      <div class="office-header">Review by Authorized Personnel – SCC</div>
+      <div class="office-row">
+       <span>Test parameter specified?</span>
+       <div class="office-yn">
+        <label><input type="radio" name="s1" value="yes" /> Yes</label
+        ><label><input type="radio" name="s1" value="no" /> No</label>
+       </div>
+      </div>
+      <div class="office-row">
+       <span>Test Method to be adopted specified?</span>
+       <div class="office-yn">
+        <label><input type="radio" name="s2" value="yes" /> Yes</label
+        ><label><input type="radio" name="s2" value="no" /> No</label>
+       </div>
+      </div>
+      <div class="office-row">
+       <span>Expected reporting date specified?</span>
+       <div class="office-yn">
+        <label><input type="radio" name="s3" value="yes" /> Yes</label
+        ><label><input type="radio" name="s3" value="no" /> No</label>
+       </div>
+      </div>
+      <div class="office-row">
+       <span>Signature of SCC Incharge with date</span
+       ><input
+        type="text"
+        placeholder="Signature / Date"
+        style="max-width: 240px; border-bottom: 1.5px solid #aaa" />
+      </div>
+     </div>
+
+     <!-- Terms & Conditions -->
+     <div class="terms-box">
+      <h3>Terms &amp; Conditions</h3>
+      <ul>
+       <li>
+        Appropriate quantity of sample should be submitted as per the testing
+        requirement.
+       </li>
+       <li>
+        Appropriate description of each sample shall be provided in case of more
+        than one sample along with required test parameter &amp; test method. If
+        test method is not mentioned, testing will be done as per lab
+        discretion.
+       </li>
+       <li>
+        Testing sample shall not be returned after test unless specifically
+        requested on Page 1 of this form.
+       </li>
+       <li>
+        If given sample quantity is exhausted during testing, no sample shall be
+        returned even if remnant sample is requested.
+       </li>
+       <li>
+        If customer requests for remnant sample, it is the responsibility of the
+        customer to collect the sample within 7 days from the Sample Collection
+        Center. After 7 days the sample would be disposed off.
+       </li>
+       <li>
+        In case courier of remnant sample is requested, additional courier
+        charges will be applicable on actual basis.
+       </li>
+       <li>
+        No repeat testing / retesting or witness of returned sample is possible.
+        Therefore, the responsibility of non-conduct of retest / dispute will
+        rest solely with the customer.
+       </li>
+       <li>
+        As per ATIRA Retention Policy, sample retention period is 1 month. If
+        any additional test(s) is to be added, it needs to be informed within
+        one month.
+       </li>
+       <li>
+        As per payment policy, reports are released only against payment. Kindly
+        share payment details at
+        <a href="mailto:atiralabs@atira.in">atiralabs@atira.in</a>,
+        <a href="mailto:finance@atira.in">finance@atira.in</a> and
+        <a href="mailto:atiralabs_mail@atira.in">atiralabs_mail@atira.in</a>.
+       </li>
+       <li>
+        For students not getting stipend, 50% discount is provided on submission
+        of a letter from college / institute stating the course duration and
+        that the student would not be receiving any stipend.
+       </li>
+       <li>
+        Any additional information will be incorporated in the test report only
+        if mentioned on CRF. Once the test report is made, amendment charges
+        will be applicable.
+       </li>
+       <li>
+        Kindly provide complete invoicing details in the CRF as E-invoice once
+        generated will not be changed under any circumstances.
+       </li>
+       <li>
+        ATIRA Labs are responsible through legally enforceable commitment to
+        consider all information obtained through customer as proprietary
+        information &amp; regard it as confidential.
+       </li>
+      </ul>
+     </div>
+
+     <!-- Attachment Link -->
+     <div class="attachment-bar">
+      <span class="attach-icon">📎</span>
+      <span>Reference Document:</span>
+      <a
+       href="https://drive.google.com/file/d/13IYavnk0PNxHMZW9hKyqOdcYqIaR829o/view?usp=sharing"
+       target="_blank"
+       >View Attached File
+      </a>
+     </div>
+
+     <!-- Action Buttons -->
+     <div class="action-row">
+      <button class="btn btn-secondary" onclick="previewPDF()">
+       <span>👁</span> Preview as PDF
+      </button>
+      <button class="btn btn-primary" onclick="submitForm()">
+       <span>✓</span> Submit Form
+      </button>
+     </div>
+
+     <div class="format-note">Format No. ATIRA 06/15/01 (Side A &amp; B)</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="toast" id="toast">✅ Form submitted successfully!</div>
+
+  <script>
+   // Set today's date
+   document.addEventListener("DOMContentLoaded", () => {
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("submission-date").value = today;
+   });
+
+   function submitForm() {
+    const toast = document.getElementById("toast");
+    toast.style.display = "block";
+    setTimeout(() => {
+     toast.style.display = "none";
+    }, 3500);
+   }
+
+   function previewPDF() {
+    const btn = document.querySelector(".btn-secondary");
+    const origText = btn.innerHTML;
+    btn.innerHTML = "<span>⏳</span> Generating...";
+    btn.disabled = true;
+
+    const formBody = document.getElementById("crf-form-body");
+    html2canvas(formBody, {
+     scale: 1.5,
+     useCORS: true,
+     backgroundColor: "#ffffff",
+     logging: false,
+    })
+     .then((canvas) => {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({
+       orientation: "portrait",
+       unit: "mm",
+       format: "a4",
+      });
+
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const margin = 10;
+      const usableW = pageW - margin * 2;
+
+      const imgW = canvas.width;
+      const imgH = canvas.height;
+      const scale = usableW / imgW;
+      const totalH = imgH * scale;
+
+      const chunkH = pageH - margin * 2;
+      let yOffset = 0;
+      let page = 0;
+
+      while (yOffset < totalH) {
+       if (page > 0) pdf.addPage();
+
+       const srcY = yOffset / scale;
+       const srcH = Math.min(chunkH / scale, imgH - srcY);
+
+       const chunk = document.createElement("canvas");
+       chunk.width = imgW;
+       chunk.height = srcH;
+       chunk
+        .getContext("2d")
+        .drawImage(canvas, 0, srcY, imgW, srcH, 0, 0, imgW, srcH);
+
+       const imgData = chunk.toDataURL("image/jpeg", 0.92);
+       pdf.addImage(imgData, "JPEG", margin, margin, usableW, srcH * scale);
+
+       yOffset += chunkH;
+       page++;
+      }
+
+      const blob = pdf.output("blob");
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank");
+
+      btn.innerHTML = origText;
+      btn.disabled = false;
+     })
+     .catch((err) => {
+      console.error(err);
+      btn.innerHTML = origText;
+      btn.disabled = false;
+      alert("PDF generation failed. Please try again.");
+     });
+   }
+  </script>
+ </body>
+</html>

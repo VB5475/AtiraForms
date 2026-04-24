@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATIRA Labs – Login</title>
+  <link
+   href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+   rel="stylesheet" />
+  <style>
+   :root {
+    --primary: #1a3a5c;
+    --accent: #c8922a;
+    --light: #f7f4ef;
+    --border: #c9bfa8;
+    --text: #1e1e1e;
+    --muted: #6b6b6b;
+    --white: #ffffff;
+    --error: #c0392b;
+   }
+
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+   }
+
+   body {
+    font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d2236 0%, #1a3a5c 50%, #0d2236 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+   }
+
+   .login-card {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 48px 44px;
+    width: 400px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+   }
+   .login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+   }
+   .login-logo {
+    text-align: center;
+    margin-bottom: 28px;
+   }
+   .login-logo img {
+    height: 60px;
+    object-fit: contain;
+   }
+   .login-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 6px;
+   }
+   .login-sub {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+   }
+   .login-group {
+    margin-bottom: 18px;
+   }
+   .login-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 7px;
+   }
+   .login-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: "DM Sans", sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #faf9f7;
+   }
+   .login-group input:focus {
+    border-color: var(--primary);
+    background: var(--white);
+   }
+   .login-error {
+    color: var(--error);
+    font-size: 12px;
+    margin-bottom: 14px;
+    display: none;
+   }
+   .login-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition:
+     background 0.2s,
+     transform 0.1s;
+   }
+   .login-btn:hover {
+    background: #0f2a45;
+   }
+   .login-btn:active {
+    transform: scale(0.99);
+   }
+  </style>
+ </head>
+ <body>
+  <div class="login-card">
+   <div class="login-logo">
+    <img
+     src="https://atira.in/wp-content/uploads/2019/10/cropped-atira-logo.png"
+     alt="ATIRA Logo"
+     onerror="this.style.display = 'none'" />
+   </div>
+   <div class="login-title">ATIRA Labs Portal</div>
+   <div class="login-sub">Customer Request Form System</div>
+
+   <div class="login-group">
+    <label>Username</label>
+    <input
+     type="text"
+     id="login-user"
+     placeholder="Enter username"
+     autocomplete="username" />
+   </div>
+   <div class="login-group">
+    <label>Password</label>
+    <input
+     type="password"
+     id="login-pass"
+     placeholder="Enter password"
+     autocomplete="current-password" />
+   </div>
+   <div class="login-error" id="login-error">
+    Invalid username or password. Please try again.
+   </div>
+   <button class="login-btn" onclick="doLogin()">Sign In</button>
+  </div>
+
+  <script>
+   const USERS = {
+    admin: "atira123",
+    atira: "password",
+   };
+
+   document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") doLogin();
+   });
+
+   function doLogin() {
+    const user = document.getElementById("login-user").value.trim();
+    const pass = document.getElementById("login-pass").value;
+    const err = document.getElementById("login-error");
+
+    if (USERS[user] && USERS[user] === pass) {
+     err.style.display = "none";
+     // Redirect to the CRF form page after successful login
+     window.location.href = "CRF.html";
+    } else {
+     err.style.display = "block";
+     document.getElementById("login-pass").value = "";
+     document.getElementById("login-pass").focus();
+    }
+   }
+  </script>
+ </body>
+</html>

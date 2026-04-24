@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Master – Detail Form</title>
+  <link
+   href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+   rel="stylesheet" />
+  <style>
+   :root {
+    --primary: #1a3a5c;
+    --accent: #c8922a;
+    --light: #f7f4ef;
+    --border: #c9bfa8;
+    --text: #1e1e1e;
+    --muted: #6b6b6b;
+    --white: #ffffff;
+   }
+
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+   }
+
+   body {
+    font-family: "DM Sans", sans-serif;
+    background: #ede9e1;
+    min-height: 100vh;
+    color: var(--text);
+   }
+
+   #main-page {
+    padding: 40px 20px 60px;
+   }
+
+   .page-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+   }
+
+   /* ---- TABS ---- */
+   .tab-bar {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 0;
+   }
+   .tab {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 8px 20px;
+    background: #d4cfc6;
+    color: var(--muted);
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    transition:
+     background 0.15s,
+     color 0.15s;
+    user-select: none;
+   }
+   .tab.active {
+    background: var(--primary);
+    color: white;
+   }
+   .tab:hover:not(.active) {
+    background: #c9c3b8;
+    color: var(--text);
+   }
+
+   /* ---- HEADER ---- */
+   .form-header {
+    background: var(--primary);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: none;
+   }
+   .form-header-title h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+   }
+   .form-header-title p {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 3px;
+   }
+   .form-header-badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+    padding: 6px 14px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+   }
+
+   /* ---- BODY ---- */
+   .form-body {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 20px 24px 28px;
+   }
+
+   /* ---- TWO-COLUMN MASTER LAYOUT ---- */
+   .master-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+   }
+
+   /* ---- SECTION BLOCKS ---- */
+   .section-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--primary);
+    padding: 7px 12px;
+    letter-spacing: 0.4px;
+    border-radius: 2px 2px 0 0;
+    margin-top: 16px;
+   }
+   .section-block {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+    margin-bottom: 4px;
+    overflow: hidden;
+   }
+
+   /* ---- FIELD ROWS ---- */
+   .field-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-bottom: 1px solid #ede9e1;
+    gap: 8px;
+    min-height: 32px;
+   }
+   .field-row:last-child {
+    border-bottom: none;
+   }
+
+   .field-row.two-up {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+   }
+   .field-row.two-up .half {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    gap: 8px;
+    border-right: 1px solid #ede9e1;
+   }
+   .field-row.two-up .half:last-child {
+    border-right: none;
+   }
+
+   .field-row.three-up {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    padding: 0;
+   }
+   .field-row.three-up .third {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    gap: 8px;
+    border-right: 1px solid #ede9e1;
+   }
+   .field-row.three-up .third:last-child {
+    border-right: none;
+   }
+
+   /* ---- LABELS ---- */
+   .fl {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--primary);
+    white-space: nowrap;
+    min-width: 90px;
+    flex-shrink: 0;
+   }
+   .fl.wide {
+    min-width: 120px;
+   }
+   .fl.sm {
+    min-width: 60px;
+   }
+
+   /* ---- INPUTS ---- */
+   input[type="text"],
+   input[type="email"],
+   input[type="tel"],
+   select,
+   textarea {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12.5px;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: transparent;
+    padding: 2px 4px;
+    width: 100%;
+    outline: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+   }
+   input[type="text"]:focus,
+   input[type="email"]:focus,
+   input[type="tel"]:focus,
+   select:focus,
+   textarea:focus {
+    border-bottom-color: var(--primary);
+   }
+   select {
+    cursor: pointer;
+   }
+   textarea {
+    resize: none;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    padding: 4px 6px;
+    min-height: 48px;
+    background: #faf9f7;
+    line-height: 1.4;
+   }
+   textarea:focus {
+    border-color: var(--primary);
+   }
+
+   /* ---- CHECKBOX / RADIO ---- */
+   .check-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #ede9e1;
+    flex-wrap: wrap;
+   }
+   .check-row:last-child {
+    border-bottom: none;
+   }
+   .check-row label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text);
+   }
+   .check-row input[type="checkbox"],
+   .check-row input[type="radio"] {
+    width: auto;
+    accent-color: var(--primary);
+    cursor: pointer;
+   }
+
+   .radio-inline {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+   }
+   .radio-inline label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    cursor: pointer;
+   }
+   .radio-inline input[type="radio"] {
+    width: auto;
+    accent-color: var(--primary);
+   }
+
+   /* ---- DIVISION TABLE ---- */
+   .div-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+   }
+   .div-table th {
+    background: var(--primary);
+    color: white;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+   }
+   .div-table th:first-child {
+    width: 36px;
+    text-align: center;
+   }
+   .div-table td {
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    vertical-align: middle;
+   }
+   .div-table td:first-child {
+    text-align: center;
+   }
+   .div-table tr.active-row td {
+    background: #eef3f8;
+   }
+   .div-table input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--primary);
+   }
+   .div-table input[type="text"] {
+    font-size: 12px;
+   }
+   .row-marker {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 0 4px;
+   }
+
+   /* ---- FULL-WIDTH sections ---- */
+   .full-width {
+    grid-column: 1 / -1;
+   }
+
+   /* ---- SPAN BLOCK ---- */
+   .span-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 6px 12px 4px;
+    background: #faf9f7;
+    border-bottom: 1px solid var(--border);
+   }
+
+   /* ---- CONTACT GRID ---- */
+   .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+   }
+   .contact-grid .field-row {
+    border-right: 1px solid #ede9e1;
+   }
+   .contact-grid .field-row:nth-child(even) {
+    border-right: none;
+   }
+
+   /* ---- EXCISE BLOCK ---- */
+   .excise-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    border-bottom: 1px solid #ede9e1;
+   }
+   .excise-row:last-child {
+    border-bottom: none;
+   }
+   .excise-row .ec {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    gap: 8px;
+    border-right: 1px solid #ede9e1;
+   }
+   .excise-row .ec:last-child {
+    border-right: none;
+   }
+
+   /* ---- CREDIT BLOCK ---- */
+   .credit-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 0;
+   }
+   .credit-row .cr {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    gap: 6px;
+    border-right: 1px solid #ede9e1;
+   }
+   .credit-row .cr:last-child {
+    border-right: none;
+   }
+
+   /* ---- ACTION BUTTONS ---- */
+   .action-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+   }
+   .btn {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 24px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition:
+     opacity 0.15s,
+     transform 0.1s;
+   }
+   .btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+   }
+   .btn:active {
+    transform: translateY(0);
+   }
+   .btn-primary {
+    background: var(--primary);
+    color: white;
+   }
+   .btn-secondary {
+    background: #e8e2d8;
+    color: var(--primary);
+    border: 1px solid var(--border);
+   }
+
+   /* ---- TOAST ---- */
+   .toast {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #1e6b45;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 999;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+   }
+
+   @media (max-width: 800px) {
+    .master-grid {
+     grid-template-columns: 1fr;
+    }
+    .full-width {
+     grid-column: 1;
+    }
+    .contact-grid {
+     grid-template-columns: 1fr;
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <div id="main-page">
+   <div class="page-wrapper">
+    <!-- Tab bar -->
+    <div class="tab-bar">
+     <div class="tab">Customer Master List</div>
+     <div class="tab active">Customer Master Detail-1</div>
+     <div class="tab">Customer Master Detail-2</div>
+    </div>
+
+    <!-- Header -->
+    <div class="form-header">
+     <div style="display: flex; align-items: center; gap: 16px">
+      <img
+       src="https://atira.in/wp-content/uploads/2019/10/cropped-atira-logo.png"
+       alt="ATIRA Logo"
+       style="
+        height: 48px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+       "
+       onerror="this.style.display = 'none'" />
+      <div class="form-header-title">
+       <h1>Customer Registration Form</h1>
+       <p>Customer Registration &amp; Account Configuration</p>
+      </div>
+     </div>
+     <div style="display: flex; align-items: center; gap: 12px">
+      <div class="form-header-badge">Detail — 1</div>
+      <button
+       onclick="window.location.href = 'login.html'"
+       style="
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 3px;
+        padding: 7px 18px;
+        color: white;
+        font-family: &quot;DM Sans&quot;, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: background 0.2s;
+       "
+       onmouseover="this.style.background = 'rgba(255,255,255,0.25)'"
+       onmouseout="this.style.background = 'rgba(255,255,255,0.15)'">
+       Already have an account? Login →
+      </button>
+     </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="form-body">
+     <div class="master-grid">
+      <!-- ========== LEFT COLUMN ========== -->
+      <div class="left-col">
+       <!-- Code / File Customer Code -->
+       <div class="section-title">Basic Identification</div>
+       <div class="section-block">
+        <div class="field-row two-up">
+         <div class="half">
+          <span class="fl">Code</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="half">
+          <span class="fl">File Customer Code</span>
+          <input type="text" placeholder="" />
+         </div>
+        </div>
+        <div class="field-row">
+         <span class="fl wide">Party Group</span>
+         <input type="text" placeholder="" />
+         <button
+          style="
+           background: none;
+           border: 1px solid var(--border);
+           border-radius: 2px;
+           padding: 2px 7px;
+           cursor: pointer;
+           font-size: 13px;
+           color: var(--primary);
+          ">
+          ⊞
+         </button>
+        </div>
+        <div class="field-row">
+         <span class="fl wide">Category</span>
+         <select>
+          <option value=""></option>
+          <option>Retail</option>
+          <option>Wholesale</option>
+          <option>Distributor</option>
+          <option>Agent</option>
+         </select>
+        </div>
+        <div class="field-row">
+         <span class="fl wide">Account Group</span>
+         <select>
+          <option value=""></option>
+          <option>Standard</option>
+          <option>Premium</option>
+          <option>Credit</option>
+         </select>
+        </div>
+       </div>
+
+       <!-- Names -->
+       <div class="section-title">Name &amp; Party Details</div>
+       <div class="section-block">
+        <div class="field-row">
+         <span class="fl wide">Name (in English)</span>
+         <input type="text" placeholder="" />
+        </div>
+        <div class="field-row">
+         <span class="fl wide">Name (Regional)</span>
+         <input type="text" placeholder="" />
+        </div>
+        <div class="field-row">
+         <span class="fl wide">Party Name</span>
+         <input type="text" placeholder="" />
+        </div>
+       </div>
+
+       <!-- Address -->
+       <div class="section-title">Address</div>
+       <div class="section-block">
+        <div class="field-row">
+         <span class="fl">Address</span>
+         <textarea placeholder=""></textarea>
+        </div>
+        <div class="field-row">
+         <span class="fl">Party Address</span>
+         <textarea placeholder=""></textarea>
+        </div>
+        <div class="field-row">
+         <span class="fl">Mailing Address</span>
+         <textarea placeholder=""></textarea>
+        </div>
+       </div>
+
+       <!-- Tax & Reference -->
+       <div class="section-title">Tax &amp; Reference Numbers</div>
+       <div class="section-block">
+        <div class="field-row two-up">
+         <div class="half">
+          <span class="fl">TIN No.</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="half">
+          <span class="fl">CST No.</span>
+          <input type="text" placeholder="" />
+         </div>
+        </div>
+        <div class="field-row two-up">
+         <div class="half">
+          <span class="fl">PAN No.</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="half">
+          <span class="fl sm">Customer Vendor Code</span>
+          <input type="text" placeholder="" />
+         </div>
+        </div>
+       </div>
+
+       <!-- Flags -->
+       <div class="section-title">Flags &amp; Options</div>
+       <div class="section-block">
+        <div class="check-row">
+         <label><input type="checkbox" checked /> Reference</label>
+         <label><input type="checkbox" /> Active</label>
+         <label
+          ><input type="checkbox" /> Show Freight &amp; Insurance
+          Separate</label
+         >
+         <label
+          ><input type="checkbox" checked /> Bill Wise Analysis required</label
+         >
+        </div>
+       </div>
+
+       <!-- Remark / Parent Party -->
+       <div class="section-title">Remarks &amp; Parent Party</div>
+       <div class="section-block">
+        <div class="field-row">
+         <span class="fl">Remark</span>
+         <textarea placeholder=""></textarea>
+        </div>
+        <div class="field-row">
+         <span class="fl">Parent Party</span>
+         <input type="text" placeholder="" />
+         <button
+          style="
+           background: none;
+           border: 1px solid var(--border);
+           border-radius: 2px;
+           padding: 2px 7px;
+           cursor: pointer;
+           font-size: 13px;
+           color: var(--primary);
+          ">
+          ⊞
+         </button>
+        </div>
+       </div>
+
+       <!-- GST / Registration -->
+       <div class="section-title">GST &amp; Registration</div>
+       <div class="section-block">
+        <div class="field-row three-up">
+         <div class="third">
+          <span class="fl sm">Reg. Type</span>
+          <select>
+           <option value=""></option>
+           <option>Regular</option>
+           <option>Composition</option>
+           <option>Unregistered</option>
+          </select>
+         </div>
+         <div class="third">
+          <span class="fl sm">GST No.</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="third">
+          <span class="fl sm">AR No. For GST</span>
+          <input type="text" placeholder="" />
+         </div>
+        </div>
+        <div class="field-row two-up">
+         <div class="half">
+          <span class="fl">Pending Return File From (Year)</span>
+          <input type="text" placeholder="" style="max-width: 80px" />
+         </div>
+         <div class="half">
+          <span class="fl">FSSAI</span>
+          <input type="text" placeholder="" />
+         </div>
+        </div>
+       </div>
+
+       <!-- Division Table -->
+       <div class="section-title">Select Division</div>
+       <div class="section-block" style="overflow-x: auto">
+        <table class="div-table">
+         <thead>
+          <tr>
+           <th></th>
+           <th>Division</th>
+           <th>Levy Formula</th>
+           <th>⊞</th>
+           <th>Sales Invoice Type</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr class="active-row">
+           <td><span class="row-marker">▶</span></td>
+           <td><input type="text" value="TGBEL" /></td>
+           <td><input type="text" placeholder="" /></td>
+           <td></td>
+           <td><input type="text" placeholder="" /></td>
+          </tr>
+          <tr>
+           <td><input type="checkbox" /></td>
+           <td><input type="text" placeholder="" /></td>
+           <td><input type="text" placeholder="" /></td>
+           <td></td>
+           <td><input type="text" placeholder="" /></td>
+          </tr>
+          <tr>
+           <td>
+            <span
+             style="color: var(--accent); font-weight: 700; font-size: 13px"
+             >*</span
+            >
+           </td>
+           <td colspan="4"></td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+
+      <!-- ========== RIGHT COLUMN ========== -->
+      <div class="right-col">
+       <!-- Location -->
+       <div class="section-title">Location</div>
+       <div class="section-block">
+        <div class="field-row two-up">
+         <div class="half">
+          <span class="fl">Country</span>
+          <select>
+           <option value=""></option>
+           <option>India</option>
+           <option>USA</option>
+           <option>UK</option>
+          </select>
+         </div>
+         <div class="half">
+          <span class="fl">State</span>
+          <select>
+           <option value=""></option>
+           <option>Gujarat</option>
+           <option>Maharashtra</option>
+           <option>Rajasthan</option>
+           <option>Karnataka</option>
+          </select>
+         </div>
+        </div>
+        <div class="field-row two-up">
+         <div class="half">
+          <span class="fl">City</span>
+          <select>
+           <option value=""></option>
+           <option>Ahmedabad</option>
+           <option>Surat</option>
+           <option>Mumbai</option>
+          </select>
+         </div>
+         <div class="half">
+          <span class="fl">District</span>
+          <input type="text" placeholder="" />
+         </div>
+        </div>
+        <div class="field-row two-up">
+         <div class="half">
+          <span class="fl">Zip</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="half">
+          <span class="fl">Currency</span>
+          <select>
+           <option selected>Indian Rupee</option>
+           <option>US Dollar</option>
+           <option>Euro</option>
+          </select>
+         </div>
+        </div>
+        <div class="field-row two-up">
+         <div class="half">
+          <span class="fl">ST No.</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="half">
+          <span class="fl">Dispatch Mode</span>
+          <select>
+           <option value=""></option>
+           <option>Road</option>
+           <option>Rail</option>
+           <option>Air</option>
+           <option>Sea</option>
+          </select>
+         </div>
+        </div>
+       </div>
+
+       <!-- Transport -->
+       <div class="section-title">Transport &amp; Logistics</div>
+       <div class="section-block">
+        <div class="field-row">
+         <span class="fl">Courier</span>
+         <select style="max-width: 200px">
+          <option value=""></option>
+          <option>BlueDart</option>
+          <option>DTDC</option>
+          <option>FedEx</option>
+         </select>
+         <span class="fl" style="min-width: 110px; text-align: right"
+          >LR Payment Type</span
+         >
+         <div class="radio-inline">
+          <label><input type="radio" name="lrpay" value="paid" /> Paid</label>
+          <label
+           ><input type="radio" name="lrpay" value="topay" /> To Pay</label
+          >
+         </div>
+        </div>
+        <div class="field-row">
+         <span class="fl">Transporter</span>
+         <select>
+          <option value=""></option>
+          <option>Transporter A</option>
+          <option>Transporter B</option>
+         </select>
+        </div>
+        <div class="field-row">
+         <span class="fl">Destination</span>
+         <select>
+          <option value=""></option>
+          <option>Mumbai</option>
+          <option>Delhi</option>
+          <option>Pune</option>
+         </select>
+        </div>
+        <div class="field-row">
+         <span class="fl">LRTo</span>
+         <select>
+          <option value=""></option>
+         </select>
+        </div>
+       </div>
+
+       <!-- Excise Information -->
+       <div class="section-title">Excise Information</div>
+       <div class="section-block">
+        <div class="field-row">
+         <span class="fl">Division</span>
+         <input type="text" placeholder="" />
+        </div>
+        <div class="excise-row">
+         <div class="ec">
+          <span class="fl">ECC No</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="ec">
+          <span class="fl">Range</span>
+          <input type="text" placeholder="" />
+         </div>
+        </div>
+        <div class="excise-row">
+         <div class="ec">
+          <span class="fl">Commissioner Rate</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="ec">
+          <span class="fl">Industry Type</span>
+          <input type="text" placeholder="" />
+         </div>
+        </div>
+       </div>
+
+       <!-- Credit Limit -->
+       <div class="section-title">Credit &amp; Lock Configuration</div>
+       <div class="section-block">
+        <div class="credit-row">
+         <div class="cr">
+          <span class="fl sm">Credit Limit (Days)</span>
+          <input type="text" placeholder="" style="max-width: 60px" />
+         </div>
+         <div class="cr">
+          <span class="fl sm">Credit Amount</span>
+          <input type="text" placeholder="" style="max-width: 80px" />
+         </div>
+         <div class="cr" style="grid-column: span 2">
+          <span class="fl sm">Lock Days</span>
+          <input type="text" placeholder="" style="max-width: 60px" />
+         </div>
+        </div>
+        <div class="check-row">
+         <label><input type="checkbox" /> TCS</label>
+        </div>
+        <div class="field-row">
+         <span class="fl">Deductee Type</span>
+         <select>
+          <option value=""></option>
+          <option>Individual</option>
+          <option>Company</option>
+          <option>Firm</option>
+         </select>
+        </div>
+        <div class="field-row">
+         <span class="fl">NOP</span>
+         <select>
+          <option value=""></option>
+         </select>
+        </div>
+       </div>
+
+       <!-- Contact Info -->
+       <div class="section-title">Contact Information</div>
+       <div class="section-block">
+        <div class="contact-grid">
+         <div class="field-row">
+          <span class="fl">Mobile No.</span>
+          <input type="tel" placeholder="" />
+         </div>
+         <div class="field-row">
+          <span class="fl">E-Mail</span>
+          <input type="email" placeholder="" />
+         </div>
+         <div class="field-row">
+          <span class="fl">Contact Person</span>
+          <input type="text" placeholder="" />
+         </div>
+         <div class="field-row">
+          <span class="fl">PhoneNo2</span>
+          <input type="tel" placeholder="" />
+         </div>
+         <div class="field-row">
+          <span class="fl">PhoneNo1</span>
+          <input type="tel" placeholder="" />
+         </div>
+         <div class="field-row">
+          <span class="fl">PhoneNo3</span>
+          <input type="tel" placeholder="" />
+         </div>
+         <div class="field-row" style="grid-column: span 2; border-right: none">
+          <span class="fl">Fax No.</span>
+          <input type="tel" placeholder="" style="max-width: 220px" />
+         </div>
+        </div>
+       </div>
+
+       <!-- Marking & Packing -->
+       <div class="section-title">Marking &amp; Packing</div>
+       <div class="section-block">
+        <div class="field-row">
+         <span class="fl">Marking</span>
+         <textarea placeholder=""></textarea>
+        </div>
+        <div class="field-row">
+         <span class="fl">Packing Remark</span>
+         <textarea placeholder=""></textarea>
+        </div>
+       </div>
+      </div>
+      <!-- end right col -->
+     </div>
+     <!-- end master-grid -->
+
+     <!-- Action Buttons -->
+     <div class="action-row">
+      <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
+      <button class="btn btn-secondary" onclick="closeForm()">Close</button>
+      <button class="btn btn-primary" onclick="saveAndLogin()">
+       Register &amp; Proceed to Login →
+      </button>
+     </div>
+    </div>
+    <!-- end form-body -->
+   </div>
+   <!-- end page-wrapper -->
+  </div>
+
+  <div class="toast" id="toast">
+   ✅ Registration saved! Redirecting to Login...
+  </div>
+
+  <script>
+   function saveForm() {
+    const toast = document.getElementById("toast");
+    toast.style.display = "block";
+    setTimeout(() => {
+     toast.style.display = "none";
+    }, 3000);
+   }
+   function saveAndLogin() {
+    const toast = document.getElementById("toast");
+    toast.style.display = "block";
+    setTimeout(() => {
+     toast.style.display = "none";
+     window.location.href = "login.html";
+    }, 1400);
+   }
+   function resetForm() {
+    if (confirm("Reset all fields?")) {
+     document
+      .querySelectorAll(
+       'input[type="text"], input[type="email"], input[type="tel"], textarea',
+      )
+      .forEach((el) => (el.value = ""));
+     document
+      .querySelectorAll("select")
+      .forEach((el) => (el.selectedIndex = 0));
+     document
+      .querySelectorAll('input[type="checkbox"]')
+      .forEach((el) => (el.checked = false));
+     document
+      .querySelectorAll('input[type="radio"]')
+      .forEach((el) => (el.checked = false));
+    }
+   }
+   function closeForm() {
+    if (confirm("Close this form?")) window.close();
+   }
+
+   // Tab switching
+   document.querySelectorAll(".tab").forEach((tab) => {
+    tab.addEventListener("click", function () {
+     document
+      .querySelectorAll(".tab")
+      .forEach((t) => t.classList.remove("active"));
+     this.classList.add("active");
+    });
+   });
+  </script>
+ </body>
+</html>
