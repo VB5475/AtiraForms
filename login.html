@@ -149,6 +149,7 @@
     <input
      type="text"
      id="login-user"
+     value="Reliance Industries Ltd."
      placeholder="Enter username"
      autocomplete="username" />
    </div>
@@ -167,10 +168,7 @@
   </div>
 
   <script>
-   const USERS = {
-    admin: "atira123",
-    atira: "password",
-   };
+   const password = "123";
 
    document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") doLogin();
@@ -180,8 +178,9 @@
     const user = document.getElementById("login-user").value.trim();
     const pass = document.getElementById("login-pass").value;
     const err = document.getElementById("login-error");
-
-    if (USERS[user] && USERS[user] === pass) {
+    console.log("password:", password);
+    console.log("pass:", pass);
+    if (password === pass) {
      err.style.display = "none";
      // Redirect to the CRF form page after successful login
      window.location.href = "CRF.html";
